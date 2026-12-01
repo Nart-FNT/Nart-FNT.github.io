@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Inicio - Nahuel Ardenghi Portafolio</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <meta name="description" content="Portafolio de introducción de Nahuel Ardenghi: HTML, CSS, hardware y el proyecto Autolupo (autolupo.com).">
+  <meta name="keywords" content="portafolio, introducción, HTML, CSS, hardware, Autolupo">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -27,16 +27,86 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <!-- Toque azul sutil, formato rectangular en fila y pantalla EN PROCESO -->
+  <style>
+    :root {
+      --accent-color: #1d63b8;
+    }
+
+    #portfolio .portfolio-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    #en-proceso-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background-color: #0b192c;
+      color: #ffffff;
+      opacity: 1;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #en-proceso-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .en-proceso-text {
+      font-family: 'Ubuntu', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .en-proceso-bar {
+      width: 180px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .en-proceso-bar::after {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: #1d63b8;
+      animation: proceso-slide 0.9s ease-in-out infinite;
+    }
+
+    @keyframes proceso-slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+  </style>
+
   <!-- =======================================================
-  * Template Name: Portafolio
-  * Template URL: https://bootstrapmade.com/-bootstrap-portfolio-template/
-  * Updated: Jul 21 2025 with Bootstrap v5.3.7
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
+- Template Name: Portafolio
+- Template URL: https://bootstrapmade.com/-bootstrap-portfolio-template/
+- Updated: Jul 21 2025 with Bootstrap v5.3.7
+- Author: BootstrapMade.com
+- License: https://bootstrapmade.com/license/
   ======================================================== -->
 </head>
 
 <body class="index-page">
+
+  <div id="en-proceso-screen" aria-live="polite" aria-label="Cargando página">
+    <span class="en-proceso-text">EN PROCESO</span>
+    <span class="en-proceso-bar" aria-hidden="true"></span>
+  </div>
 
   <header id="header" class="header dark-background d-flex flex-column justify-content-center">
     <i class="header-toggle d-xl-none bi bi-list"></i>
@@ -45,36 +115,15 @@
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Inicio</a></li>
-          <li><a href="#about"><i class="bi bi-person navicon"></i> Sobre mí</a></li>
-          <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Currículum</a></li>
-          <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portafolio</a></li>
-          <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Servicios</a></li>
-          <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>Desplegable</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Desplegable 1</a></li>
-              <li class="dropdown"><a href="#"><span>Subdesplegable</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Subdesplegable 1</a></li>
-                  <li><a href="#">Subdesplegable 2</a></li>
-                  <li><a href="#">Subdesplegable 3</a></li>
-                  <li><a href="#">Subdesplegable 4</a></li>
-                  <li><a href="#">Subdesplegable 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Desplegable 2</a></li>
-              <li><a href="#">Desplegable 3</a></li>
-              <li><a href="#">Desplegable 4</a></li>
-            </ul>
-          </li>
-          <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contacto</a></li>
+          <li><a href="#about"><i class="bi bi-person navicon"></i>Sobre mí</a></li>
+          <li><a href="#skills"><i class="bi bi-cpu navicon"></i>Habilidades</a></li>
+          <li><a href="#portfolio"><i class="bi bi-images navicon"></i>Proyectos</a></li>
+          <li><a href="#contact"><i class="bi bi-envelope navicon"></i>Contacto</a></li>
         </ul>
       </nav>
 
       <div class="social-links text-center">
-        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
+        <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" class="google-plus" title="autolupo.com"><i class="bi bi-globe"></i></a>
         <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
       </div>
 
@@ -101,17 +150,16 @@
               <div class="hero-text">
                 <h1>Porta<span class="accent-text">Folio</span></h1>
                 <h2>Nahuel Ardenghi</h2>
-                <p class="lead">Soy un <span class="typed" data-typed-items="Diseñador UI/UX, Desarrollador Web, Estratega de Marca, Director Creativo"></span></p>
-                <p class="description">Me gusta aprender</p>
+                <p class="lead">Soy <span class="typed" data-typed-items="Estudiante de Tecnología, Creador de Autolupo, Apasionado del Hardware, Aprendiz de HTML y CSS"></span></p>
+                <p class="description">Trabajo de introducción centrado en lo que aprendo sobre HTML, CSS, hardware y mi proyecto principal, Autolupo.</p>
 
                 <div class="hero-actions">
-                  <a href="#portfolio" class="btn btn-primary">Mira mi trabajo</a>
-                  <a href="#contact" class="btn btn-outline">Contáctame</a>
+                  <a href="#portfolio" class="btn btn-primary">Ver Autolupo</a>
+                  <a href="#contact" class="btn btn-outline">Contacto</a>
                 </div>
 
                 <div class="social-links">
-                  <a href="#"><i class="bi bi-dribbble"></i></a>
-                  <a href="#"><i class="bi bi-behance"></i></a>
+                  <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="autolupo.com"><i class="bi bi-globe"></i></a>
                   <a href="#"><i class="bi bi-github"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
                 </div>
@@ -122,7 +170,7 @@
               <div class="hero-visual">
                 <div class="profile-container">
                   <div class="profile-background"></div>
-                  <img src="assets/img/profile/profile-2.webp" alt="Alexander Chen" class="profile-image">
+                  <img src="assets/img/profile/profile-2.webp" alt="Nahuel Ardenghi" class="profile-image">
                 </div>
               </div>
             </div>
@@ -152,14 +200,14 @@
 
               <div class="profile-content">
                 <h3>Nahuel Ardenghi</h3>
-                <p class="profession">Marketing &amp; Desarrollador</p>
+                <p class="profession">Estudiante · Web y Hardware</p>
 
                 <div class="contact-links">
-                  <a href="mailto:marcus@example.com" class="contact-item">
+                  <a href="mailto:nahuel.ardenghi@iaballester.cat" class="contact-item">
                     <i class="bi bi-envelope"></i>
                     nahuel.ardenghi@iaballester.cat
                   </a>
-                  <a href="tel:+15551234567" class="contact-item">
+                  <a href="tel:977838609" class="contact-item">
                     <i class="bi bi-telephone"></i>
                     977 838 609
                   </a>
@@ -175,62 +223,62 @@
           <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
             <div class="about-content">
               <div class="section-header">
-                <span class="badge-text">Conóceme</span>
-                <h2>Apasionado por crear experiencias digitales</h2>
+                <span class="badge-text">Sobre mí</span>
+                <h2>Aprendiendo HTML, CSS, hardware y desarrollo web</h2>
               </div>
 
               <div class="description">
-                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                <p>Soy estudiante y este portafolio es mi trabajo de introducción. Aquí muestro de forma directa lo que voy practicando en clase y en mis proyectos personales.</p>
 
-                <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+                <p>Mi mejor proyecto hasta ahora es <strong>Autolupo</strong> (<a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">autolupo.com</a>), una web interactiva para aprender a conducir que hice en 2 meses con lecciones, misiones diarias y práctica al volante.</p>
               </div>
 
               <div class="stats-grid">
                 <div class="stat-item">
-                  <div class="stat-number">150+</div>
-                  <div class="stat-label">Proyectos completados</div>
+                  <div class="stat-number">2</div>
+                  <div class="stat-label">Meses en Autolupo</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number">5+</div>
-                  <div class="stat-label">Años de experiencia</div>
+                  <div class="stat-number">3</div>
+                  <div class="stat-label">Capturas del proyecto</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number">98%</div>
-                  <div class="stat-label">Satisfacción del cliente</div>
+                  <div class="stat-number">100%</div>
+                  <div class="stat-label">Ganas de aprender</div>
                 </div>
               </div>
 
               <div class="details-grid">
                 <div class="detail-row">
                   <div class="detail-item">
-                    <span class="detail-label">Especialización</span>
-                    <span class="detail-value">Diseño UI/UX &amp; Desarrollo</span>
+                    <span class="detail-label">Habilidades clave</span>
+                    <span class="detail-value">HTML, CSS y Hardware</span>
                   </div>
                   <div class="detail-item">
-                    <span class="detail-label">Nivel de experiencia</span>
-                    <span class="detail-value">Profesional sénior</span>
+                    <span class="detail-label">Proyecto principal</span>
+                    <span class="detail-value">autolupo.com (2 meses)</span>
                   </div>
                 </div>
                 <div class="detail-row">
                   <div class="detail-item">
-                    <span class="detail-label">Educación</span>
-                    <span class="detail-value">Ciencias de la Computación, MIT</span>
+                    <span class="detail-label">Ubicación</span>
+                    <span class="detail-value">43300 Mont-roig del Camp</span>
                   </div>
                   <div class="detail-item">
                     <span class="detail-label">Idiomas</span>
-                    <span class="detail-value">Inglés, español, francés</span>
+                    <span class="detail-value">Español, catalán</span>
                   </div>
                 </div>
               </div>
 
               <div class="cta-section">
-                <a href="#" class="btn btn-primary">
-                  <i class="bi bi-download"></i>
-                  Descargar currículum
+                <a href="#portfolio" class="btn btn-primary">
+                  <i class="bi bi-folder2-open"></i>
+                  Ver proyecto Autolupo
                 </a>
-                <a href="#" class="btn btn-outline">
-                  <i class="bi bi-chat-dots"></i>
-                  Hablemos
+                <a href="#skills" class="btn btn-outline">
+                  <i class="bi bi-cpu"></i>
+                  Ver habilidades
                 </a>
               </div>
             </div>
@@ -241,60 +289,13 @@
 
     </section><!-- /About Section -->
 
-    <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <div class="stats-wrapper">
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
-                <div class="icon-wrapper">
-                  <i class="bi bi-emoji-smile"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Clientes felices</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
-                <div class="icon-wrapper">
-                  <i class="bi bi-journal-richtext"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Proyectos</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
-                <div class="icon-wrapper">
-                  <i class="bi bi-headset"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Horas de soporte</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="300">
-                <div class="icon-wrapper">
-                  <i class="bi bi-people"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Equipo dedicado</p>
-              </div><!-- End Stats Item -->
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Stats Section -->
-
     <!-- Skills Section -->
     <section id="skills" class="skills section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Habilidades</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Lo que estoy trabajando y aplicando en web, hardware y creación de proyectos.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -302,82 +303,82 @@
         <div class="row">
           <div class="col-lg-6">
             <div class="skills-category" data-aos="fade-up" data-aos-delay="200">
-              <h3>Desarrollo Front-end</h3>
+              <h3>HTML, CSS y Web</h3>
               <div class="skills-animation">
                 <div class="skill-item">
                   <div class="d-flex justify-content-between align-items-center">
-                    <h4>HTML/CSS</h4>
-                    <span class="skill-percentage">95%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <div class="skill-tooltip">Conocimiento experto de HTML5 semántico y técnicas modernas de CSS3</div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between align-items-center">
-                    <h4>JavaScript</h4>
+                    <h4>HTML</h4>
                     <span class="skill-percentage">85%</span>
                   </div>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
-                  <div class="skill-tooltip">Sólido dominio de ES6+, manipulación del DOM y frameworks modernos</div>
+                  <div class="skill-tooltip">Estructura de páginas web, etiquetas semánticas, enlaces, imágenes y formularios</div>
                 </div>
 
                 <div class="skill-item">
                   <div class="d-flex justify-content-between align-items-center">
-                    <h4>React</h4>
+                    <h4>CSS</h4>
                     <span class="skill-percentage">80%</span>
                   </div>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
-                  <div class="skill-tooltip">Experiencia con hooks de React, gestión de estado y arquitectura de componentes</div>
+                  <div class="skill-tooltip">Estilos, colores, tipografías, diseño responsive y adaptación de plantillas</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h4>Diseño de interfaces web</h4>
+                    <span class="skill-percentage">80%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <div class="skill-tooltip">Organización visual de secciones, tarjetas y flujos interactivos como en Autolupo</div>
                 </div>
               </div>
-            </div><!-- End Frontend Skills -->
+            </div>
           </div>
 
           <div class="col-lg-6">
             <div class="skills-category" data-aos="fade-up" data-aos-delay="300">
-              <h3>Desarrollo Back-end</h3>
+              <h3>Hardware y Sistemas</h3>
               <div class="skills-animation">
                 <div class="skill-item">
                   <div class="d-flex justify-content-between align-items-center">
-                    <h4>Node.js</h4>
+                    <h4>Hardware de PC</h4>
+                    <span class="skill-percentage">80%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <div class="skill-tooltip">Componentes internos, montaje, memoria, almacenamiento, refrigeración y periféricos</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h4>Diagnóstico y mantenimiento</h4>
                     <span class="skill-percentage">75%</span>
                   </div>
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
-                  <div class="skill-tooltip">Desarrollo de JavaScript del lado del servidor con Express y APIs REST</div>
+                  <div class="skill-tooltip">Revisión de fallos, limpieza, comprobación de equipos y puesta a punto</div>
                 </div>
 
                 <div class="skill-item">
                   <div class="d-flex justify-content-between align-items-center">
-                    <h4>Python</h4>
-                    <span class="skill-percentage">70%</span>
+                    <h4>Linux y Git</h4>
+                    <span class="skill-percentage">75%</span>
                   </div>
                   <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
                   </div>
-                  <div class="skill-tooltip">Desarrollo en Python con Django y herramientas de análisis de datos</div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between align-items-center">
-                    <h4>SQL</h4>
-                    <span class="skill-percentage">65%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <div class="skill-tooltip">Diseño de bases de datos, optimización y consultas complejas</div>
+                  <div class="skill-tooltip">Uso de terminal, organización de carpetas y control de versiones en GitHub</div>
                 </div>
               </div>
-            </div><!-- End Backend Skills -->
+            </div>
           </div>
         </div>
 
@@ -385,563 +386,72 @@
 
     </section><!-- /Skills Section -->
 
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Currículum</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-          <!-- Left column with summary and contact -->
-          <div class="col-lg-4">
-            <div class="resume-side" data-aos="fade-right" data-aos-delay="100">
-              <div class="profile-img mb-4">
-                <img src="assets/img/profile/profile-square-2.webp" alt="Perfil" class="img-fluid rounded">
-              </div>
-
-              <h3>Resumen profesional</h3>
-              <p>Arquitecto de software con experiencia en el desarrollo de soluciones empresariales escalables y de alto rendimiento. Apasionado por aprovechar tecnologías de vanguardia para resolver retos complejos de negocio.</p>
-
-              <h3 class="mt-4">Información de contacto</h3>
-              <ul class="contact-info list-unstyled">
-                <li><i class="bi bi-geo-alt"></i> 742 Evergreen Terrace, Springfield, MA 02101</li>
-                <li><i class="bi bi-envelope"></i> contact@example.com</li>
-                <li><i class="bi bi-phone"></i> +1 (555) 123-4567</li>
-                <li><i class="bi bi-linkedin"></i> linkedin.com/in/example</li>
-              </ul>
-
-              <div class="skills-animation mt-4">
-                <h3>Habilidades técnicas</h3>
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between">
-                    <span>Desarrollo web</span>
-                    <span>95%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between">
-                    <span>Diseño UI/UX</span>
-                    <span>85%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between">
-                    <span>Arquitectura en la nube</span>
-                    <span>90%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="d-flex justify-content-between">
-                    <span>Gestión de proyectos</span>
-                    <span>80%</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right column with experience and education -->
-          <div class="col-lg-8 ps-4 ps-lg-5">
-            <!-- Experience Section -->
-            <div class="resume-section" data-aos="fade-up">
-              <h3><i class="bi bi-briefcase me-2"></i>Experiencia profesional</h3>
-
-              <div class="resume-item">
-                <h4>Arquitecto de software sénior</h4>
-                <h5>2022 - Actualidad</h5>
-                <p class="company"><i class="bi bi-building"></i> Tech Innovations Inc.</p>
-                <ul>
-                  <li>Liderar el diseño arquitectónico y la implementación de aplicaciones a escala empresarial</li>
-                  <li>Mentorizar a un equipo de 12 desarrolladores y establecer buenas prácticas técnicas</li>
-                  <li>Impulsar la adopción de arquitectura de microservicios y soluciones nativas en la nube</li>
-                  <li>Reducir el tiempo de inactividad del sistema en un 75 % mediante mejoras de arquitectura y monitorización</li>
-                </ul>
-              </div>
-
-              <div class="resume-item">
-                <h4>Desarrollador principal</h4>
-                <h5>2019 - 2022</h5>
-                <p class="company"><i class="bi bi-building"></i> Digital Solutions Corp.</p>
-                <ul>
-                  <li>Liderar el desarrollo del producto insignia de la empresa alcanzando más de 1 millón de usuarios</li>
-                  <li>Implementar un pipeline CI/CD reduciendo el tiempo de despliegue en un 60 %</li>
-                  <li>Gestionar un equipo de 8 desarrolladores en múltiples proyectos</li>
-                  <li>Aumentar la cobertura de pruebas de código del 45 % al 90 %</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Education Section -->
-            <div class="resume-section" data-aos="fade-up" data-aos-delay="100">
-              <h3><i class="bi bi-mortarboard me-2"></i>Educación</h3>
-
-              <div class="resume-item">
-                <h4>Máster en Ciencias de la Computación</h4>
-                <h5>2017 - 2019</h5>
-                <p class="company"><i class="bi bi-building"></i> Stanford University</p>
-                <p>Especializado en Inteligencia Artificial y Aprendizaje Automático. Graduado con honores.</p>
-              </div>
-
-              <div class="resume-item">
-                <h4>Grado en Ingeniería de Software</h4>
-                <h5>2013 - 2017</h5>
-                <p class="company"><i class="bi bi-building"></i> MIT</p>
-                <p>En el cuadro de honor todos los semestres. Lideré el club de programación de la universidad.</p>
-              </div>
-            </div>
-
-            <!-- Certifications Section -->
-            <div class="resume-section" data-aos="fade-up" data-aos-delay="200">
-              <h3><i class="bi bi-award me-2"></i>Certificaciones</h3>
-
-              <div class="resume-item">
-                <h4>AWS Certified Solutions Architect - Professional</h4>
-                <h5>2023</h5>
-              </div>
-
-              <div class="resume-item">
-                <h4>Google Cloud Professional Architect</h4>
-                <h5>2022</h5>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Portafolio</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+        <h2>Proyectos</h2>
+        <p>Mi mejor proyecto hasta ahora es <strong>Autolupo</strong> (<a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">autolupo.com</a>), lo hice en 2 meses y es una web interactiva para aprender a conducir con ruta de lecciones, misiones diarias y práctica al volante.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+        <div class="row gy-4 portfolio-container" data-aos="fade-up" data-aos-delay="200">
 
-          <div class="row">
-            <div class="col-lg-3 filter-sidebar">
-              <div class="filters-wrapper" data-aos="fade-right" data-aos-delay="150">
-                <ul class="portfolio-filters isotope-filters">
-                  <li data-filter="*" class="filter-active">Todos los proyectos</li>
-                  <li data-filter=".filter-photography">Fotografía</li>
-                  <li data-filter=".filter-design">Diseño</li>
-                  <li data-filter=".filter-automotive">Automoción</li>
-                  <li data-filter=".filter-nature">Naturaleza</li>
-                </ul>
+          <div class="col-lg-4 col-md-6 portfolio-item">
+            <div class="portfolio-wrap">
+              <img src="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="img-fluid" alt="Autolupo - Mapa de lecciones y misiones diarias" loading="lazy">
+              <div class="portfolio-info">
+                <div class="content">
+                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
+                  <h4>Mapa de lecciones y misiones</h4>
+                  <div class="portfolio-links">
+                    <a href="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="glightbox" title="Autolupo (autolupo.com) — Mi mejor proyecto hasta ahora, hecho en 2 meses. Mapa por secciones y misiones diarias."><i class="bi bi-plus-lg"></i></a>
+                    <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
               </div>
             </div>
+          </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-9">
-              <div class="row gy-4 portfolio-container isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-photography">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-portrait-1.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Fotografía</span>
-                        <h4>Capturando momentos</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-portrait-1.webp" class="glightbox" title="Capturando momentos"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
+          <div class="col-lg-4 col-md-6 portfolio-item">
+            <div class="portfolio-wrap">
+              <img src="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="img-fluid" alt="Autolupo - Lección interactiva de marchas y transmisión manual" loading="lazy">
+              <div class="portfolio-info">
+                <div class="content">
+                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
+                  <h4>Lecciones interactivas</h4>
+                  <div class="portfolio-links">
+                    <a href="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="glightbox" title="Autolupo (autolupo.com) — Ejercicios interactivos de marchas y transmisión manual."><i class="bi bi-plus-lg"></i></a>
+                    <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
                   </div>
-                </div><!-- End Portfolio Item -->
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-design">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-2.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Diseño web</span>
-                        <h4>Diseño en madera</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-2.webp" class="glightbox" title="Diseño en madera"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div><!-- End Portfolio Item -->
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-automotive">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-portrait-2.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Automoción</span>
-                        <h4>Belleza clásica</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-portrait-2.webp" class="glightbox" title="Belleza clásica"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div><!-- End Portfolio Item -->
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-nature">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-portrait-4.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Naturaleza</span>
-                        <h4>Crecimiento natural</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-portrait-4.webp" class="glightbox" title="Crecimiento natural"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div><!-- End Portfolio Item -->
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-photography">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-5.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Fotografía</span>
-                        <h4>Historias urbanas</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-5.webp" class="glightbox" title="Historias urbanas"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div><!-- End Portfolio Item -->
-
-                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-design">
-                  <div class="portfolio-wrap">
-                    <img src="assets/img/portfolio/portfolio-6.webp" class="img-fluid" alt="Imagen de portafolio" loading="lazy">
-                    <div class="portfolio-info">
-                      <div class="content">
-                        <span class="category">Diseño web</span>
-                        <h4>Experiencia digital</h4>
-                        <div class="portfolio-links">
-                          <a href="assets/img/portfolio/portfolio-6.webp" class="glightbox" title="Experiencia digital"><i class="bi bi-plus-lg"></i></a>
-                          <a href="portfolio-details.html" title="Más detalles"><i class="bi bi-arrow-right"></i></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div><!-- End Portfolio Item -->
-
-              </div><!-- End Portfolio Container -->
+                </div>
+              </div>
             </div>
-          </div>
+          </div><!-- End Portfolio Item -->
 
-        </div>
+          <div class="col-lg-4 col-md-6 portfolio-item">
+            <div class="portfolio-wrap">
+              <img src="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="img-fluid" alt="Autolupo - Práctica interactiva de conducción al volante" loading="lazy">
+              <div class="portfolio-info">
+                <div class="content">
+                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
+                  <h4>Práctica al volante</h4>
+                  <div class="portfolio-links">
+                    <a href="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="glightbox" title="Autolupo (autolupo.com) — Simulador práctico con embrague, palanca de cambios y atajos de teclado."><i class="bi bi-plus-lg"></i></a>
+                    <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Portfolio Item -->
+
+        </div><!-- End Portfolio Container -->
 
       </div>
 
     </section><!-- /Portfolio Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Servicios</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="service-header">
-          <div class="row align-items-center">
-            <div class="col-lg-8 col-md-12">
-              <div class="service-intro">
-                <h2 class="service-heading">
-                  <div>Soluciones innovadoras</div>
-                  <div><span>de rendimiento empresarial</span></div>
-                </h2>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-12">
-              <div class="service-summary">
-                <p>
-                  Integramos estrategias visionarias, enfoques creativos y tecnología de vanguardia para impulsar resultados medibles y el crecimiento de tu negocio.
-                </p>
-                <a href="services.html" class="service-btn">
-                  Ver todos los servicios
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-palette"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Branding <span>creativo</span>
-                </a>
-              </h3>
-              <p>
-                Nulla facilisi. Maecenas eget magna neque. Suspendisse potenti. Curabitur eleifend nisi non magna vulputate, vel condimentum libero tempus. Proin consectetur feugiat diam.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-gem"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Sistemas de <span>diseño</span>
-                </a>
-              </h3>
-              <p>
-                Praesent euismod varius tellus, vel bibendum nunc interdum at. Donec vehicula diam vel metus venenatis convallis. Aliquam erat volutpat. Etiam viverra magna sit amet.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-megaphone"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Estrategias de <span>marketing</span>
-                </a>
-              </h3>
-              <p>
-                Vivamus tempor velit id magna dictum, sed fermentum nisi faucibus. Integer nec pretium sapien. Fusce tincidunt ligula et purus consequat, ac pellentesque nulla eleifend.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-code-slash"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Plataformas <span>digitales</span>
-                </a>
-              </h3>
-              <p>
-                Cras fermentum odio eu feugiat malesuada. Vestibulum ante ipsum primis in faucibus orci luctus et accumsan cursus. Morbi placerat nulla vel nunc viverra accumsan.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-graph-up"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Aceleración del <span>crecimiento</span>
-                </a>
-              </h3>
-              <p>
-                Aenean vel augue vel nisi bibendum posuere. Phasellus in lacus quis urna sodales dignissim. Duis aliquam libero eget risus facilisis. Quisque eget libero vel nisl fringilla.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-card position-relative z-1">
-              <div class="service-icon">
-                <i class="bi bi-camera-video"></i>
-              </div>
-              <a href="service-details.html" class="card-action d-flex align-items-center justify-content-center rounded-circle">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-              <h3>
-                <a href="service-details.html">
-                  Soluciones <span>multimedia</span>
-                </a>
-              </h3>
-              <p>
-                Etiam efficitur lacus in diam finibus, nec ultrices est sagittis. Maecenas elementum magna sed risus faucibus, nec commodo purus facilisis. Vestibulum accumsan magna.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonios</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="testimonial-masonry">
-
-          <div class="testimonial-item" data-aos="fade-up">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>Implementar estrategias innovadoras ha revolucionado nuestro enfoque ante los retos del mercado y el posicionamiento competitivo.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-f-7.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Rachel Bennett</h3>
-                  <span class="position">Directora de Estrategia</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-item highlight" data-aos="fade-up" data-aos-delay="100">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>La entrega excepcional del servicio y las soluciones innovadoras han transformado nuestras operaciones, logrando un crecimiento notable y una mayor satisfacción de los clientes en todos los puntos de contacto.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-m-7.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Daniel Morgan</h3>
-                  <span class="position">Director de Innovación</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>La colaboración estratégica ha permitido una transformación digital fluida y la excelencia operativa.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-f-8.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Emma Thompson</h3>
-                  <span class="position">Responsable Digital</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>La experiencia profesional y la dedicación han mejorado significativamente los plazos de entrega de proyectos y las métricas de calidad.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-m-8.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Christopher Lee</h3>
-                  <span class="position">Director Técnico</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-item highlight" data-aos="fade-up" data-aos-delay="400">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>Un enfoque colaborativo y el conocimiento del sector han revolucionado nuestro ciclo de desarrollo de producto, reduciendo el tiempo de salida al mercado y aumentando la participación de los clientes.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-f-9.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Olivia Carter</h3>
-                  <span class="position">Jefa de Producto</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="500">
-            <div class="testimonial-content">
-              <div class="quote-pattern">
-                <i class="bi bi-quote"></i>
-              </div>
-              <p>Un enfoque innovador en el diseño de experiencia de usuario ha mejorado notablemente las métricas de participación de nuestra plataforma y la retención de clientes.</p>
-              <div class="client-info">
-                <div class="client-image">
-                  <img src="assets/img/person/person-m-13.webp" alt="Cliente">
-                </div>
-                <div class="client-details">
-                  <h3>Nathan Brooks</h3>
-                  <span class="position">Director de UX</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
 
     <!-- Contact Section -->
     <section id="contact" class="contact section">
@@ -949,7 +459,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Contacto</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Datos de contacto para este trabajo de introducción y enlace a Autolupo.</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -958,16 +468,15 @@
           <div class="col-lg-5">
             <div class="info-box">
               <h3>Información de contacto</h3>
-              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
+              <p>Puedes contactar conmigo por correo, teléfono o visitar Autolupo.</p>
 
               <div class="info-item">
                 <div class="icon-box">
                   <i class="bi bi-geo-alt"></i>
                 </div>
                 <div class="content">
-                  <h4>Nuestra ubicación</h4>
-                  <p>A108 Adam Street</p>
-                  <p>New York, NY 535022</p>
+                  <h4>Ubicación</h4>
+                  <p>43300 Mont-roig del Camp</p>
                 </div>
               </div>
 
@@ -977,8 +486,7 @@
                 </div>
                 <div class="content">
                   <h4>Teléfono</h4>
-                  <p>+1 5589 55488 55</p>
-                  <p>+1 6678 254445 41</p>
+                  <p>977 838 609</p>
                 </div>
               </div>
 
@@ -988,8 +496,8 @@
                 </div>
                 <div class="content">
                   <h4>Correo electrónico</h4>
-                  <p>info@example.com</p>
-                  <p>contact@example.com</p>
+                  <p>nahuel.ardenghi@iaballester.cat</p>
+                  <p><a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">autolupo.com</a></p>
                 </div>
               </div>
             </div>
@@ -998,7 +506,7 @@
           <div class="col-lg-7">
             <div class="contact-form">
               <h3>Escríbeme</h3>
-              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
+              <p>Déjame un mensaje si lo necesitas.</p>
 
               <form action="forms/contact.php" method="post" class="php-email-form">
                 <div class="row gy-4">
@@ -1045,14 +553,10 @@
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">iPortfolio</strong> <span>Todos los derechos reservados</span></p>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Nahuel Ardenghi</strong> <span>Todos los derechos reservados</span></p>
       </div>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Diseñado por <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+        Plantilla base por <a href="https://bootstrapmade.com/">BootstrapMade</a> | Proyecto: <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">Autolupo</a>
       </div>
     </div>
 
@@ -1078,6 +582,24 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      const screen = document.getElementById("en-proceso-screen");
+      if (!screen) return;
+
+      function mostrarYDesvanecer() {
+        screen.classList.remove("is-hidden");
+        window.clearTimeout(screen._timer);
+        screen._timer = window.setTimeout(function () {
+          screen.classList.add("is-hidden");
+        }, 2000);
+      }
+
+      mostrarYDesvanecer();
+      window.addEventListener("pageshow", mostrarYDesvanecer);
+    })();
+  </script>
 
 </body>
 
