@@ -2542,6 +2542,39 @@ section,
   }
 }
 
+:root {
+  --accent-color: #1d63b8;
+  --contrast-color: #ffffff;
+}
+
+/* Cajas, botones y elementos con fondo o borde azul -> texto blanco */
+.contact .info-box,
+.contact .info-box h3,
+.contact .info-box h4,
+.contact .info-box p,
+.contact .info-box a,
+.contact .info-box i,
+.contact .info-box .info-item .content h4,
+.contact .info-box .info-item .content p {
+  color: #ffffff !important;
+}
+
+.contact .info-box .info-item .icon-box {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary,
+.btn.btn-primary,
+.badge-text,
+.profile-badge,
+.profile-badge i,
+.scroll-top,
+.scroll-top i {
+  color: #ffffff !important;
+}
+
 /*--------------------------------------------------------------
 # Starter Section Section
 --------------------------------------------------------------*/

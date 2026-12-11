@@ -27,17 +27,64 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Toque azul sutil, formato rectangular en fila y pantalla EN PROCESO -->
+  <!-- Toque azul sutil, proyectos en vertical sin recortar, textos blancos en fondos/bordes azules y pantalla EN PROCESO -->
   <style>
     :root {
       --accent-color: #1d63b8;
     }
 
+    /* Proyectos apilados en vertical y sin recortar */
+    #portfolio .portfolio-item {
+      width: 100%;
+    }
+
+    #portfolio .portfolio-wrap {
+      background-color: #0b192c;
+    }
+
     #portfolio .portfolio-wrap img {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+      height: auto;
+      max-height: none;
+      aspect-ratio: auto;
+      object-fit: contain;
       display: block;
+    }
+
+    /* Textos en blanco sobre fondos o bordes azules */
+    .badge-text,
+    .btn-primary,
+    .btn.btn-primary,
+    .progress-bar,
+    .skill-percentage,
+    .profile-badge,
+    .portfolio-info,
+    .portfolio-info .content,
+    .portfolio-info h4,
+    .portfolio-info .category,
+    .portfolio-links a,
+    .contact .info-item .icon-box,
+    .scroll-top,
+    .navmenu a.active,
+    .navmenu a:hover {
+      color: #ffffff;
+    }
+
+    .badge-text,
+    .btn-primary,
+    .btn.btn-primary,
+    .progress-bar,
+    .profile-badge,
+    .contact .info-item .icon-box,
+    .scroll-top {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    .btn-outline-accent,
+    [class*="border-primary"] {
+      color: #ffffff;
+      border-color: var(--accent-color);
     }
 
     #en-proceso-screen {
@@ -399,7 +446,7 @@
 
         <div class="row gy-4 portfolio-container" data-aos="fade-up" data-aos-delay="200">
 
-          <div class="col-lg-4 col-md-6 portfolio-item">
+          <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
               <img src="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="img-fluid" alt="Autolupo - Mapa de lecciones y misiones diarias" loading="lazy">
               <div class="portfolio-info">
@@ -415,7 +462,7 @@
             </div>
           </div><!-- End Portfolio Item -->
 
-          <div class="col-lg-4 col-md-6 portfolio-item">
+          <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
               <img src="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="img-fluid" alt="Autolupo - Lección interactiva de marchas y transmisión manual" loading="lazy">
               <div class="portfolio-info">
@@ -431,7 +478,7 @@
             </div>
           </div><!-- End Portfolio Item -->
 
-          <div class="col-lg-4 col-md-6 portfolio-item">
+          <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
               <img src="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="img-fluid" alt="Autolupo - Práctica interactiva de conducción al volante" loading="lazy">
               <div class="portfolio-info">
