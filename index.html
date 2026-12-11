@@ -27,28 +27,107 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- Toque azul sutil, proyectos en vertical sin recortar, textos blancos en fondos/bordes azules y pantalla EN PROCESO -->
+  <!-- Toque azul sutil, carpetas uniformes, textos blancos en fondos/bordes azules y pantalla EN PROCESO -->
   <style>
     :root {
       --accent-color: #1d63b8;
     }
 
-    /* Proyectos apilados en vertical y sin recortar */
+    /* Carpetas de proyectos con tamaño uniforme y estética limpia */
     #portfolio .portfolio-item {
       width: 100%;
     }
 
     #portfolio .portfolio-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      border-radius: 14px;
+      overflow: hidden;
       background-color: #0b192c;
+      border: 1px solid rgba(29, 99, 184, 0.35);
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    #portfolio .portfolio-wrap:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-color);
+      box-shadow: 0 16px 34px rgba(29, 99, 184, 0.24);
     }
 
     #portfolio .portfolio-wrap img {
       width: 100%;
-      height: auto;
+      height: 100%;
       max-height: none;
       aspect-ratio: auto;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: top center;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    #portfolio .portfolio-wrap:hover img {
+      transform: scale(1.02);
+    }
+
+    .folder-pill {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(11, 25, 44, 0.88);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .album-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* Tamaño uniforme y limpio al abrir las fotos en la galería GLightbox */
+    .glightbox-clean .gslide-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b192c;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .glightbox-clean .gslide-image img {
+      width: auto;
+      max-width: 86vw;
+      height: 76vh;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .glightbox-clean .gslide-desc {
+      background: #0b192c;
+      color: #ffffff;
+      font-size: 0.92rem;
     }
 
     /* Textos en blanco sobre fondos o bordes azules */
@@ -280,20 +359,7 @@
                 <p>Mi mejor proyecto hasta ahora es <strong>Autolupo</strong> (<a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">autolupo.com</a>), una web interactiva parecida a duolingo(no me demandes) para aprender a conducir que hice en 2 meses con lecciones, misiones diarias y simulador de conduccion propio. Si quieres mas informacion sobre mis demas proyectos contactame</p>
               </div>
 
-              <div class="stats-grid">
-                <div class="stat-item">
-                  <div class="stat-number">2</div>
-                  <div class="stat-label">Meses en Autolupo</div>
-                </div>
-                <div class="stat-item">
-                  <div class="stat-number">3</div>
-                  <div class="stat-label">Capturas del proyecto</div>
-                </div>
-                <div class="stat-item">
-                  <div class="stat-number">100%</div>
-                  <div class="stat-label">Ganas de aprender</div>
-                </div>
-              </div>
+
 
               <div class="details-grid">
                 <div class="detail-row">
@@ -439,58 +505,83 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Proyectos</h2>
-        <p>Mi mejor proyecto hasta ahora es <strong>Autolupo</strong> (<a href="https://autolupo.com" target="_blank" rel="noopener noreferrer">autolupo.com</a>), lo hice en 2 meses y es una web interactiva para aprender a conducir con ruta de lecciones, misiones diarias y práctica al volante.</p>
+        <p>Cada proyecto está organizado como una carpeta: haz clic en <strong>+</strong> para abrir el álbum y navegar entre todas las fotos al mismo tamaño.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4 portfolio-container" data-aos="fade-up" data-aos-delay="200">
 
+          <!-- Carpeta 1: Autolupo (10 fotos) -->
           <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="img-fluid" alt="Autolupo - Mapa de lecciones y misiones diarias" loading="lazy">
+              <span class="folder-pill"><i class="bi bi-folder2-open"></i> Carpeta · Autolupo</span>
+              <img src="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="img-fluid" alt="Carpeta Autolupo - Mapa de lecciones y misiones diarias" loading="lazy">
               <div class="portfolio-info">
                 <div class="content">
-                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
-                  <h4>Mapa de lecciones y misiones</h4>
+                  <span class="category">autolupo.com · 2 meses</span>
+                  <h4>Autolupo <span class="album-count"><i class="bi bi-images"></i> 10 fotos</span></h4>
                   <div class="portfolio-links">
-                    <a href="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="glightbox" title="Autolupo (autolupo.com) — Mi mejor proyecto hasta ahora, hecho en 2 meses. Mapa por secciones y misiones diarias."><i class="bi bi-plus-lg"></i></a>
+                    <a href="assets/img/portfolio/123e91f8-00f9-4c1a-a810-8dcc34eee086.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (1/10) — Mapa de lecciones y misiones diarias"><i class="bi bi-plus-lg"></i></a>
                     <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
                   </div>
                 </div>
               </div>
             </div>
+            <div class="d-none">
+              <a href="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (2/10) — Lecciones interactivas de marchas y transmisión manual"></a>
+              <a href="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (3/10) — Práctica al volante con embrague y palanca de cambios"></a>
+              <a href="assets/img/portfolio/proyectoautolupo.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (4/10) — Captura del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo2.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (5/10) — Captura 2 del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo3.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (6/10) — Captura 3 del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo4.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (7/10) — Captura 4 del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo6.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (8/10) — Captura 6 del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo7.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (9/10) — Captura 7 del proyecto Autolupo"></a>
+              <a href="assets/img/portfolio/proyectoautolupo8.png" class="glightbox" data-gallery="gal-autolupo" title="Autolupo (10/10) — Captura 8 del proyecto Autolupo"></a>
+            </div>
           </div><!-- End Portfolio Item -->
 
+          <!-- Carpeta 2: Prácticas HTML y CSS (2 fotos) -->
           <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="img-fluid" alt="Autolupo - Lección interactiva de marchas y transmisión manual" loading="lazy">
+              <span class="folder-pill"><i class="bi bi-folder2-open"></i> Carpeta · HTML y CSS</span>
+              <img src="assets/img/portfolio/listaproyecto.png" class="img-fluid" alt="Carpeta Prácticas HTML y CSS - Listas y menú" loading="lazy">
               <div class="portfolio-info">
                 <div class="content">
-                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
-                  <h4>Lecciones interactivas</h4>
+                  <span class="category">Ejercicios de clase</span>
+                  <h4>Prácticas HTML y CSS <span class="album-count"><i class="bi bi-images"></i> 2 fotos</span></h4>
                   <div class="portfolio-links">
-                    <a href="assets/img/portfolio/0b595a73-0d65-45d3-8c18-6bec20f9548b.png" class="glightbox" title="Autolupo (autolupo.com) — Ejercicios interactivos de marchas y transmisión manual."><i class="bi bi-plus-lg"></i></a>
-                    <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
+                    <a href="assets/img/portfolio/listaproyecto.png" class="glightbox" data-gallery="gal-html-css" title="Prácticas HTML y CSS (1/2) — Listas anidadas y menú"><i class="bi bi-plus-lg"></i></a>
                   </div>
                 </div>
               </div>
             </div>
+            <div class="d-none">
+              <a href="assets/img/portfolio/proyectocolores.png" class="glightbox" data-gallery="gal-html-css" title="Prácticas HTML y CSS (2/2) — Actividad colores, horario y paleta"></a>
+            </div>
           </div><!-- End Portfolio Item -->
 
+          <!-- Carpeta 3: SpecterForge (6 fotos) -->
           <div class="col-12 portfolio-item">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="img-fluid" alt="Autolupo - Práctica interactiva de conducción al volante" loading="lazy">
+              <span class="folder-pill"><i class="bi bi-folder2-open"></i> Carpeta · SpecterForge</span>
+              <img src="assets/img/portfolio/proyectoSpecterForge.webp" class="img-fluid" alt="Carpeta SpecterForge - Portada y criaturas" loading="lazy">
               <div class="portfolio-info">
                 <div class="content">
-                  <span class="category">Autolupo · 2 meses (autolupo.com)</span>
-                  <h4>Práctica al volante</h4>
+                  <span class="category">Proyecto de videojuego</span>
+                  <h4>SpecterForge <span class="album-count"><i class="bi bi-images"></i> 6 fotos</span></h4>
                   <div class="portfolio-links">
-                    <a href="assets/img/portfolio/9a5ffb3b-5ca8-47cc-81cb-4f98fc245c2a.jpeg" class="glightbox" title="Autolupo (autolupo.com) — Simulador práctico con embrague, palanca de cambios y atajos de teclado."><i class="bi bi-plus-lg"></i></a>
-                    <a href="https://autolupo.com" target="_blank" rel="noopener noreferrer" title="Visitar autolupo.com"><i class="bi bi-arrow-right"></i></a>
+                    <a href="assets/img/portfolio/proyectoSpecterForge.webp" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (1/6) — Portada y criaturas"><i class="bi bi-plus-lg"></i></a>
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="d-none">
+              <a href="assets/img/portfolio/proyectospecterforge3.png" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (2/6) — Exploración y combate"></a>
+              <a href="assets/img/portfolio/proyectoSpecterForge.png" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (3/6) — Inventario del fantasma y equipamiento"></a>
+              <a href="assets/img/portfolio/proyectospecterforge5.webp" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (4/6) — Personaje y compañero"></a>
+              <a href="assets/img/portfolio/proyectospecterforge6.webp" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (5/6) — Vista aérea junto al agua"></a>
+              <a href="assets/img/portfolio/proyectospecterforge8.png" class="glightbox" data-gallery="gal-specterforge" title="SpecterForge (6/6) — Captura 8 de SpecterForge"></a>
             </div>
           </div><!-- End Portfolio Item -->
 
